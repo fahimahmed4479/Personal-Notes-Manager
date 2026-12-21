@@ -1,0 +1,1016 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Notes Pro | Premium</title>
+
+<style>
+:root {
+  --bg: #0b1120;
+  --surface: #151f32;
+  --surface2: #1c2940;
+  --text: #f8fafc;
+  --muted: #9caec5;
+  --border: #2a3952;
+  --gold: #d4af37;
+  --gold-light: #f4d77b;
+  --blue: #648cff;
+  --danger: #ef6476;
+  --success: #36c99a;
+  --shadow: 0 12px 35px rgba(0,0,0,.22);
+}
+
+body.light {
+  --bg: #f5f1e9;
+  --surface: #ffffff;
+  --surface2: #f8f5ef;
+  --text: #292524;
+  --muted: #78716c;
+  --border: #e7ded0;
+  --gold: #a47b28;
+  --gold-light: #947024;
+  --shadow: 0 12px 35px rgba(75,60,30,.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(circle at top left,#1b3150 0,transparent 35%),
+    var(--bg);
+  color: var(--text);
+  padding: 22px;
+  min-height: 100vh;
+  transition: .3s;
+}
+
+body.light {
+  background:
+    radial-gradient(circle at top left,#e9dfcb 0,transparent 35%),
+    var(--bg);
+}
+
+.container {
+  max-width: 1000px;
+  margin: auto;
+}
+
+header {
+  text-align: center;
+  margin: 25px 0 30px;
+  position: relative;
+}
+
+header h1 {
+  color: var(--gold-light);
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+header p {
+  color: var(--muted);
+}
+
+.theme-btn {
+  position: absolute;
+  right: 0;
+  top: 0;
+  background: var(--surface2);
+  color: var(--gold-light);
+  border: 1px solid var(--border);
+}
+
+.box {
+  background: var(--surface);
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow);
+}
+
+h2 {
+  color: var(--gold-light);
+  margin-bottom: 16px;
+  font-size: 21px;
+}
+
+h3 {
+  margin-bottom: 12px;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface2);
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+  font-family: inherit;
+}
+
+input:focus, textarea:focus, select:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px #d4af3720;
+}
+
+textarea {
+  min-height: 130px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 5px 3px 0 0;
+  font-weight: 600;
+  transition: .25s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+}
+
+.primary {
+  background: linear-gradient(135deg,#d4af37,#f4d77b);
+  color: #171717;
+}
+
+.backup {
+  background: linear-gradient(135deg,#158f72,#36c99a);
+  color: white;
+}
+
+.restore {
+  background: linear-gradient(135deg,#6855d9,#9b8aff);
+  color: white;
+}
+
+.edit {
+  background: #263b60;
+  color: #b5cbff;
+}
+
+.delete {
+  background: #492333;
+  color: #ff91a4;
+}
+
+.cancel {
+  background: var(--surface2);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.note-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 14px;
+  margin-top: 15px;
+  transition: .25s;
+  overflow-wrap: anywhere;
+}
+
+.note-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.note-card h3 {
+  color: var(--gold-light);
+}
+
+.note-card p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 12px 0;
+}
+
+.category {
+  display: inline-block;
+  background: #d4af3720;
+  color: var(--gold-light);
+  padding: 6px 12px;
+  border: 1px solid #d4af3750;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.date, .stats {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+.stats {
+  margin-bottom: 12px;
+}
+
+.backup-section {
+  border: 1px solid #d4af3750;
+  background: linear-gradient(135deg,#1c2940,#252b40);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+body.light .backup-section {
+  background: #f8f5ef;
+}
+
+.backup-section p {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.filter-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+}
+
+.empty {
+  text-align: center;
+  padding: 35px;
+  color: var(--muted);
+}
+
+.note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--gold);
+  padding: 14px 20px;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: none;
+  z-index: 100;
+  max-width: calc(100% - 30px);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 20px;
+  font-size: 13px;
+}
+
+@media(max-width:600px) {
+  body { padding: 12px; }
+  .box { padding: 15px; }
+  header h1 { font-size: 28px; }
+  .filter-grid { grid-template-columns: 1fr; }
+  .theme-btn { position: static; margin-bottom: 15px; }
+  .toast { right: 15px; bottom: 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <button class="theme-btn" id="themeBtn"
+    onclick="toggleTheme()">☀️ Light Mode</button>
+
+  <h1>✦ My Notes </h1>
+  <p></p>
+</header>
+
+<!-- Dashboard -->
+<section class="box">
+  <h2>📊 Dashboard</h2>
+  <div class="filter-grid">
+    <div>
+      <h3 id="totalCount">0</h3>
+      <p class="stats">Total Notes</p>
+    </div>
+    <div>
+      <h3 id="categoryCount">0</h3>
+      <p class="stats">Categories Used</p>
+    </div>
+  </div>
+</section>
+
+<!-- Add Note -->
+<section class="box">
+  <h2 id="formHeading">✍️ Create New Note</h2>
+
+  <input id="title" type="text"
+    maxlength="150"
+    placeholder="Enter note title...">
+
+  <select id="category">
+    <option value="Personal">Personal</option>
+    <option value="Work">Work</option>
+    <option value="Study">Study</option>
+    <option value="Important">Important</option>
+    <option value="Other">Other</option>
+  </select>
+
+  <textarea id="content"
+    placeholder="Write your note here..."></textarea>
+
+  <p class="stats" id="wordCount">Words: 0 | Characters: 0</p>
+
+  <button class="primary" onclick="saveNote()">
+    💾 Save Note
+  </button>
+
+  <button class="cancel" onclick="resetForm()">
+    Cancel
+  </button>
+</section>
+
+<!-- Backup -->
+<section class="box">
+  <div class="backup-section">
+    <h2>📦 Backup & Restore</h2>
+    <p>Download your notes or restore from a backup file.</p>
+
+    <button class="backup" onclick="exportNotes()">
+      📥 Export JSON
+    </button>
+
+    <button class="restore"
+      onclick="document.getElementById('importFile').click()">
+      📤 Import JSON
+    </button>
+
+    <input type="file"
+      id="importFile"
+      accept=".json,application/json"
+      hidden
+      onchange="importNotes(event)">
+  </div>
+</section>
+
+<!-- Notes -->
+<section class="box">
+  <h2>📚 All Notes</h2>
+
+  <p class="stats" id="stats">Loading...</p>
+
+  <input
+    id="search"
+    type="search"
+    placeholder="🔍 Search notes..."
+    oninput="displayNotes()">
+
+  <h3>Advanced Filter</h3>
+
+  <div class="filter-grid">
+
+    <select id="categoryFilter" onchange="displayNotes()">
+      <option value="All">All Categories</option>
+      <option value="Personal">Personal</option>
+      <option value="Work">Work</option>
+      <option value="Study">Study</option>
+      <option value="Important">Important</option>
+      <option value="Other">Other</option>
+    </select>
+
+    <select id="dateFilter" onchange="displayNotes()">
+      <option value="All">All Dates</option>
+      <option value="Today">Today</option>
+      <option value="Week">Last 7 Days</option>
+      <option value="Month">Last 30 Days</option>
+    </select>
+
+    <select id="sortFilter" onchange="displayNotes()">
+      <option value="newest">Newest First</option>
+      <option value="oldest">Oldest First</option>
+      <option value="az">Title A-Z</option>
+      <option value="za">Title Z-A</option>
+    </select>
+
+  </div>
+
+  <button class="cancel" onclick="resetFilters()">
+    Reset Filters
+  </button>
+
+  <div id="notesList"></div>
+</section>
+
+<footer>
+  My Notes Pro © 2026 | Premium Notes Experience
+</footer>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+
+// ==============================
+// DATA MANAGEMENT
+// ==============================
+
+const STORAGE_KEY = "myNotes";
+
+function loadNotes() {
+  try {
+    const data = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || "[]"
+    );
+
+    return Array.isArray(data) ? data : [];
+  } catch {
+    return [];
+  }
+}
+
+let notes = loadNotes();
+let editId = null;
+
+function saveToStorage() {
+  try {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(notes)
+    );
+    return true;
+  } catch {
+    showToast("Storage full! Backup your notes.");
+    return false;
+  }
+}
+
+function makeId() {
+  return Date.now() + Math.floor(Math.random() * 1000000);
+}
+
+// ==============================
+// NOTIFICATION
+// ==============================
+
+let toastTimer;
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.style.display = "block";
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.style.display = "none";
+  }, 2500);
+}
+
+// ==============================
+// WORD COUNTER
+// ==============================
+
+function updateWordCount() {
+  const content = document.getElementById("content").value;
+
+  const words = content.trim()
+    ? content.trim().split(/\s+/).length
+    : 0;
+
+  document.getElementById("wordCount").textContent =
+    `Words: ${words} | Characters: ${content.length}`;
+}
+
+document.getElementById("content")
+  .addEventListener("input", updateWordCount);
+
+// ==============================
+// CREATE & UPDATE
+// ==============================
+
+function saveNote() {
+
+  const title = document.getElementById("title")
+    .value.trim();
+
+  const category = document.getElementById("category")
+    .value;
+
+  const content = document.getElementById("content")
+    .value.trim();
+
+  if (!title || !content) {
+    showToast("Title and content are required!");
+    return;
+  }
+
+  if (editId !== null) {
+
+    const note = notes.find(n => n.id === editId);
+
+    if (!note) {
+      showToast("Note not found!");
+      resetForm();
+      return;
+    }
+
+    note.title = title;
+    note.category = category;
+    note.content = content;
+    note.updatedAt = new Date().toISOString();
+
+    if (!saveToStorage()) return;
+
+    showToast("Note updated successfully!");
+
+  } else {
+
+    const newNote = {
+      id: makeId(),
+      title,
+      category,
+      content,
+      createdAt: new Date().toISOString()
+    };
+
+    notes.unshift(newNote);
+
+    if (!saveToStorage()) {
+      notes.shift();
+      return;
+    }
+
+    showToast("New note saved!");
+  }
+
+  resetForm();
+  displayNotes();
+}
+
+// ==============================
+// READ & SEARCH & FILTER
+// ==============================
+
+function displayNotes() {
+
+  const list = document.getElementById("notesList");
+
+  const search = document.getElementById("search")
+    .value.toLowerCase().trim();
+
+  const category = document.getElementById("categoryFilter").value;
+  const date = document.getElementById("dateFilter").value;
+  const sort = document.getElementById("sortFilter").value;
+
+  let filtered = notes.filter(note => {
+
+    const matchesSearch =
+      note.title.toLowerCase().includes(search) ||
+      note.content.toLowerCase().includes(search) ||
+      note.category.toLowerCase().includes(search);
+
+    const matchesCategory =
+      category === "All" || note.category === category;
+
+    const noteDate = new Date(
+      note.createdAt || Number(note.id)
+    );
+
+    const now = new Date();
+
+    let matchesDate = true;
+
+    if (date === "Today") {
+      matchesDate =
+        noteDate.toDateString() === now.toDateString();
+    }
+
+    if (date === "Week") {
+      const diff = now - noteDate;
+      matchesDate = diff >= 0 && diff <= 7 * 86400000;
+    }
+
+    if (date === "Month") {
+      const diff = now - noteDate;
+      matchesDate = diff >= 0 && diff <= 30 * 86400000;
+    }
+
+    return matchesSearch &&
+      matchesCategory &&
+      matchesDate;
+
+  });
+
+  // Sorting
+
+  if (sort === "newest") {
+    filtered.sort((a,b) => b.id - a.id);
+  }
+
+  if (sort === "oldest") {
+    filtered.sort((a,b) => a.id - b.id);
+  }
+
+  if (sort === "az") {
+    filtered.sort((a,b) =>
+      a.title.localeCompare(b.title)
+    );
+  }
+
+  if (sort === "za") {
+    filtered.sort((a,b) =>
+      b.title.localeCompare(a.title)
+    );
+  }
+
+  list.innerHTML = "";
+
+  document.getElementById("stats").textContent =
+    `Total Notes: ${notes.length} | Showing: ${filtered.length}`;
+
+  document.getElementById("totalCount").textContent =
+    notes.length;
+
+  document.getElementById("categoryCount").textContent =
+    new Set(notes.map(n => n.category)).size;
+
+  if (filtered.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "📝 No notes found!";
+    list.appendChild(empty);
+    return;
+  }
+
+  filtered.forEach(note => {
+
+    const card = document.createElement("div");
+    card.className = "note-card";
+
+    const heading = document.createElement("h3");
+    heading.textContent = note.title;
+
+    const badge = document.createElement("span");
+    badge.className = "category";
+    badge.textContent = note.category;
+
+    const paragraph = document.createElement("p");
+    paragraph.textContent = note.content;
+
+    const date = document.createElement("div");
+    date.className = "date";
+
+    const created = new Date(
+      note.createdAt || Number(note.id)
+    );
+
+    date.textContent =
+      "Created: " + created.toLocaleString();
+
+    if (note.updatedAt) {
+      date.textContent +=
+        " | Updated: " +
+        new Date(note.updatedAt).toLocaleString();
+    }
+
+    const actions = document.createElement("div");
+    actions.className = "note-actions";
+
+    const editButton = document.createElement("button");
+    editButton.className = "edit";
+    editButton.textContent = "✏️ Edit";
+    editButton.onclick = () => editNote(note.id);
+
+    const copyButton = document.createElement("button");
+    copyButton.className = "cancel";
+    copyButton.textContent = "📋 Copy";
+    copyButton.onclick = () => copyNote(note);
+
+    const deleteButton = document.createElement("button");
+    deleteButton.className = "delete";
+    deleteButton.textContent = "🗑️ Delete";
+    deleteButton.onclick = () => deleteNote(note.id);
+
+    actions.append(editButton, copyButton, deleteButton);
+
+    card.append(
+      heading,
+      badge,
+      paragraph,
+      date,
+      actions
+    );
+
+    list.appendChild(card);
+
+  });
+
+}
+
+// ==============================
+// EDIT NOTE
+// ==============================
+
+function editNote(id) {
+
+  const note = notes.find(n => n.id === id);
+
+  if (!note) return;
+
+  document.getElementById("title").value = note.title;
+  document.getElementById("category").value = note.category;
+  document.getElementById("content").value = note.content;
+
+  editId = id;
+
+  document.getElementById("formHeading").textContent =
+    "✏️ Edit Note";
+
+  updateWordCount();
+
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+
+}
+
+// ==============================
+// DELETE NOTE
+// ==============================
+
+function deleteNote(id) {
+
+  if (!confirm("Are you sure you want to delete this note?")) {
+    return;
+  }
+
+  const oldNotes = notes;
+  notes = notes.filter(n => n.id !== id);
+
+  if (!saveToStorage()) {
+    notes = oldNotes;
+    return;
+  }
+
+  if (editId === id) resetForm();
+
+  displayNotes();
+  showToast("Note deleted!");
+}
+
+// ==============================
+// COPY NOTE
+// ==============================
+
+async function copyNote(note) {
+
+  const text = `${note.title}\n\n${note.content}`;
+
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("Note copied!");
+  } catch {
+    showToast("Clipboard access unavailable.");
+  }
+
+}
+
+// ==============================
+// RESET FORM
+// ==============================
+
+function resetForm() {
+
+  document.getElementById("title").value = "";
+  document.getElementById("content").value = "";
+  document.getElementById("category").value = "Personal";
+
+  editId = null;
+
+  document.getElementById("formHeading").textContent =
+    "✍️ Create New Note";
+
+  updateWordCount();
+
+}
+
+// ==============================
+// RESET FILTERS
+// ==============================
+
+function resetFilters() {
+
+  document.getElementById("search").value = "";
+  document.getElementById("categoryFilter").value = "All";
+  document.getElementById("dateFilter").value = "All";
+  document.getElementById("sortFilter").value = "newest";
+
+  displayNotes();
+
+  showToast("Filters reset!");
+}
+
+// ==============================
+// EXPORT JSON BACKUP
+// ==============================
+
+function exportNotes() {
+
+  if (notes.length === 0) {
+    showToast("No notes available for backup!");
+    return;
+  }
+
+  const backupData = {
+    app: "My Notes Pro",
+    version: 1,
+    exportDate: new Date().toISOString(),
+    totalNotes: notes.length,
+    notes: notes
+  };
+
+  const blob = new Blob(
+    [JSON.stringify(backupData, null, 2)],
+    { type: "application/json" }
+  );
+
+  const url = URL.createObjectURL(blob);
+
+  const link = document.createElement("a");
+
+  link.href = url;
+
+  link.download =
+    "my-notes-backup-" +
+    new Date().toISOString().slice(0,10) +
+    ".json";
+
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+  showToast("Backup downloaded successfully!");
+
+}
+
+// ==============================
+// IMPORT JSON BACKUP
+// ==============================
+
+function importNotes(event) {
+
+  const file = event.target.files[0];
+
+  if (!file) return;
+
+  if (file.size > 5 * 1024 * 1024) {
+    showToast("File is too large! Maximum 5 MB.");
+    event.target.value = "";
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+
+    try {
+
+      const data = JSON.parse(e.target.result);
+
+      const imported = Array.isArray(data)
+        ? data
+        : data.notes;
+
+      if (!Array.isArray(imported)) {
+        throw new Error("Invalid backup");
+      }
+
+      const validCategories = [
+        "Personal", "Work", "Study", "Important", "Other"
+      ];
+
+      const valid = imported.every(note =>
+        note &&
+        Number.isSafeInteger(note.id) &&
+        typeof note.title === "string" &&
+        typeof note.content === "string" &&
+        validCategories.includes(note.category) &&
+        note.title.length <= 150 &&
+        note.content.length <= 100000
+      );
+
+      if (!valid) {
+        throw new Error("Invalid note data");
+      }
+
+      if (!confirm(
+        "Import করলে বর্তমান নোটগুলো প্রতিস্থাপিত হবে। চালিয়ে যাবে?"
+      )) return;
+
+      const previousNotes = notes;
+      notes = imported;
+
+      if (!saveToStorage()) {
+        notes = previousNotes;
+        return;
+      }
+
+      resetForm();
+      resetFilters();
+      showToast("Backup restored successfully!");
+
+    } catch(error) {
+
+      showToast("Invalid JSON backup file!");
+
+    } finally {
+
+      event.target.value = "";
+
+    }
+
+  };
+
+  reader.onerror = function() {
+    showToast("Unable to read backup file!");
+    event.target.value = "";
+  };
+
+  reader.readAsText(file);
+
+}
+
+// ==============================
+// DARK / LIGHT THEME
+// ==============================
+
+function loadTheme() {
+
+  const theme = localStorage.getItem("notesTheme");
+
+  if (theme === "light") {
+    document.body.classList.add("light");
+  }
+
+  updateThemeButton();
+
+}
+
+function toggleTheme() {
+
+  document.body.classList.toggle("light");
+
+  const theme = document.body.classList.contains("light")
+    ? "light"
+    : "dark";
+
+  try {
+    localStorage.setItem("notesTheme", theme);
+  } catch {}
+
+  updateThemeButton();
+
+}
+
+function updateThemeButton() {
+
+  const isLight = document.body.classList.contains("light");
+
+  document.getElementById("themeBtn").textContent =
+    isLight ? "🌙 Dark Mode" : "☀️ Light Mode";
+
+}
+
+// ==============================
+// START APP
+// ==============================
+
+loadTheme();
+updateWordCount();
+displayNotes();
+
+</script>
+
+</body>
+</html>
